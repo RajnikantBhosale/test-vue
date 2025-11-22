@@ -1,0 +1,22 @@
+{
+    "students": [
+        {
+            "id": 1,
+            "name": "John Doe",
+            "email": "john@gmail.com",
+            "age": 22
+        },
+        {
+            "id": 2,
+            "name": "Jane Smith",
+            "email": "jane@yahoo.com",
+            "age": 24
+        },
+        {
+            "id": 3,
+            "name": "Mike Johnson",
+            "email": "Mike@hotmail.com",
+            "age": 21
+        }
+    ]
+}

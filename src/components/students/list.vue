@@ -1,13 +1,19 @@
 <script setup>
 import { BeakerIcon, PencilIcon, TrashIcon, EyeIcon, UserPlusIcon } from '@heroicons/vue/24/solid'
-import { RouterLink } from 'vue-router'
+import { RouterLink } from 'vue-router';
+import useStudent from '../../Composibles/studentApi.js';
+import { onMounted } from 'vue';
 
-const deleteStudent =  async(id) => {
-    if(!window.confirm("Are you sure you want to delete this student?")){
-       return;
-        
+const {students,Error, getStudentById, getStudents } = useStudent();
+
+onMounted(getStudents);
+
+const deleteStudent = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this student?")) {
+        return;
+
     } else {
-       alert(`Student with ID ${id} deleted successfully!`);
+        alert(`Student with ID ${id} deleted successfully!`);
     }
 }
 </script>
@@ -41,21 +47,21 @@ const deleteStudent =  async(id) => {
                 <th class="border px-4 py-2">Actions</th>
             </tr>
         </thead>
-        <tbody class="text-center">
+        <tbody class="text-center" >
             <!-- Sample Data Row -->
-            <tr>
-                <td class="border px-4 py-2">1</td>
-                <td class="border px-4 py-2">John Doe</td>
-                <td class="border px-4 py-2">20</td>
-                <td class="border px-4 py-2">John@gmail.com</td>
+            <tr v-for="value in students" :key="value.id">
+                <td class="border px-4 py-2">{{ value.id }}</td>
+                <td class="border px-4 py-2">{{ value.name }}</td>
+                <td class="border px-4 py-2">{{ value.age }}</td>
+                <td class="border px-4 py-2">{{ value.email }}</td>
                 <td class="border px-4 py-2">
-                    <RouterLink :to="{ name: 'ViewStudent', params: { id: 1 } }">
+                    <RouterLink :to="{ name: 'ViewStudent', params: { id: value.id } }">
                         <eye-icon class="size-6 text-green-600 inline" />
                     </RouterLink>
-                    <RouterLink :to="{ name: 'EditStudent', params: { id: 1 } }">
+                    <RouterLink :to="{ name: 'EditStudent', params: { id: value.id } }">
                         <pencil-icon class="size-6 text-blue-600 inline mx-5" />
                     </RouterLink>
-                    <trash-icon class="size-6 text-red-600 inline cursor-pointer" @click="deleteStudent(1)"/>
+                    <trash-icon class="size-6 text-red-600 inline cursor-pointer" @click="deleteStudent(value.id)" />
                 </td>
             </tr>
         </tbody>
